@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block conteudo %}
+<h1 class="mb-6 text-2xl font-semibold">Olá, {{ user.get_short_name|default:user.username }}!</h1>
+
+<div class="mb-8 grid grid-cols-2 gap-4">
+  <div class="rounded-2xl bg-slate-800 p-5">
+    <p class="text-sm text-slate-400">Músicas</p>
+    <p class="text-3xl font-semibold">{{ total_musicas }}</p>
+  </div>
+  <div class="rounded-2xl bg-slate-800 p-5">
+    <p class="text-sm text-slate-400">Repertórios</p>
+    <p class="text-3xl font-semibold">{{ total_repertorios }}</p>
+  </div>
+</div>
+
+<h2 class="mb-3 text-lg font-semibold">Repertórios recentes</h2>
+{% if repertorios_recentes %}
+<ul class="divide-y divide-slate-800 rounded-2xl bg-slate-800/50">
+  {% for repertorio in repertorios_recentes %}
+  <li class="flex items-center justify-between px-4 py-3">
+    <span>{{ repertorio.nome }}</span>
+    <span class="text-sm text-slate-400">{{ repertorio.data|date:"d/m/Y"|default:"sem data" }}</span>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="text-slate-400">Nenhum repertório cadastrado ainda.</p>
+{% endif %}
+
+{% if pode_editar and user.is_staff %}
+<p class="mt-8 text-sm text-slate-400">
+  Por enquanto, músicas e repertórios são cadastrados pelo
+  <a href="{% url 'admin:index' %}" class="text-sky-400 underline">painel admin</a>.
+  As telas próprias chegam nas fases 2 e 3.
+</p>
+{% endif %}
+{% endblock %}

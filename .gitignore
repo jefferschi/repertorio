@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Django
+.env
+staticfiles/
+media/
+*.sqlite3
+
+# Ferramentas
+bin/tailwindcss
+.DS_Store
+.vscode/
+.idea/
