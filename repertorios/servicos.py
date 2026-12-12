@@ -2,16 +2,32 @@
 
 from django.db import transaction
 from django.db.models import Max
+from django.utils import timezone
 
 from musicas.models import Musica
 
 from .models import ItemRepertorio, Repertorio
 
 
+def marcar_alterado(repertorio: Repertorio) -> None:
+    """Atualiza a data de alteração do repertório quando só os itens mudam.
+    O modo palco usa essa data para saber se a cópia guardada está desatualizada."""
+    agora = timezone.now()
+    Repertorio.objects.filter(pk=repertorio.pk).update(atualizado_em=agora)
+    repertorio.atualizado_em = agora
+
+
 def adicionar_musica(repertorio: Repertorio, musica: Musica) -> ItemRepertorio:
     """Adiciona a música no fim do repertório."""
     ultima = repertorio.itens.aggregate(maior=Max("ordem"))["maior"] or 0
-    return ItemRepertorio.objects.create(repertorio=repertorio, musica=musica, ordem=ultima + 1)
+    item = ItemRepertorio.objects.create(repertorio=repertorio, musica=musica, ordem=ultima + 1)
+    marcar_alterado(repertorio)
+    return item
+
+
+def atualizar_item(item: ItemRepertorio) -> None:
+    item.save()
+    marcar_alterado(item.repertorio)
 
 
 @transaction.atomic
@@ -28,6 +44,7 @@ def remover_item(item: ItemRepertorio) -> None:
     repertorio = item.repertorio
     item.delete()
     renumerar(repertorio)
+    marcar_alterado(repertorio)
 
 
 @transaction.atomic
@@ -41,6 +58,7 @@ def reordenar(repertorio: Repertorio, ids_em_ordem: list[int]) -> bool:
         if item.ordem != posicao:
             item.ordem = posicao
             item.save(update_fields=["ordem"])
+    marcar_alterado(repertorio)
     return True
 
 

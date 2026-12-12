@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     "contas",
     "musicas",
     "repertorios",
+    "palco",
 ]
 
 MIDDLEWARE = [

@@ -42,6 +42,7 @@ config/        configurações, URLs e página inicial
 contas/        login, logout, grupos e permissões
 musicas/       músicas, tags e tons
 repertorios/   repertórios e a ordem/tom de cada música no show (regras em servicos.py)
+palco/         modo palco e a API JSON do repertório (config/api.py, Django Ninja)
 templates/     HTML (Django templates + HTMX)
 assets/css/    entrada do Tailwind
 static/        CSS gerado, bibliotecas JS (htmx, Alpine, ChordSheetJS) e js/ do app
@@ -76,10 +77,27 @@ A exibição e a transposição são feitas no navegador (`static/js/cifra.js`, 
 [ChordSheetJS](https://github.com/martijnversluis/ChordSheetJS)), para funcionarem offline no futuro
 modo palco. A notação dos acordes é mantida como foi escrita (`D4`, `A7M`, `C7+`).
 
+## Modo palco
+
+Na tela do repertório, toque em **▶ Modo palco**. Cada música aparece no tom do show, uma por vez,
+com tela cheia, rolagem automática e a tela sempre ligada (esta última só funciona em HTTPS ou
+em `localhost`).
+
+| Ação | Toque | Teclado ou pedal Bluetooth |
+|---|---|---|
+| Próxima / anterior | botões ‹ ›, deslizar para os lados, lista ☰ | → / ← |
+| Descer a tela (no fim da música, vai para a próxima) | rolar | PageDown, ↓ ou espaço |
+| Subir a tela (no começo, volta para a anterior) | rolar | PageUp ou ↑ |
+
+A maioria dos pedais Bluetooth funciona como teclado e envia PageDown/PageUp ou as setas.
+
+A página do palco busca os dados em `GET /api/repertorios/<id>` (documentação em `/api/docs`,
+com login).
+
 ## Plano
 
 - [x] **Fase 1 — Base:** projeto, PostgreSQL, login, modelos, admin, grupos, testes, CI
 - [x] **Fase 2 — Músicas:** lista com busca, edição com importação de cifra, transposição
 - [x] **Fase 3 — Repertórios:** montar, reordenar, tom do show
-- [ ] **Fase 4 — Modo palco:** tela cheia, rolagem automática, navegação, pedal Bluetooth
+- [x] **Fase 4 — Modo palco:** tela cheia, rolagem automática, navegação, pedal Bluetooth
 - [ ] **Fase 5 — Offline e deploy:** PWA, "baixar para offline", deploy no Railway

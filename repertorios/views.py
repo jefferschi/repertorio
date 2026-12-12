@@ -169,7 +169,7 @@ def atualizar_item(request, pk, item_pk):
     form = ItemForm(request.POST, instance=item)
     if not form.is_valid():
         return HttpResponseBadRequest("Dados inválidos.")
-    form.save()
+    servicos.atualizar_item(form.save(commit=False))
     if eh_htmx(request):
         return HttpResponse(status=204)
     return redirect("repertorios:detalhe", pk=pk)

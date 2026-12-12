@@ -63,3 +63,8 @@
     white-space: pre;
   }
 }
+
+/* Esconde componentes Alpine até o JavaScript iniciar. */
+[x-cloak] {
+  display: none !important;
+}
