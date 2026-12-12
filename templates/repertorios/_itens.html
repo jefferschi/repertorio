@@ -1,0 +1,62 @@
+<div id="itens">
+  {% if parcial and messages %}
+  <ul class="mb-3 space-y-2">
+    {% for message in messages %}<li class="rounded-lg bg-amber-900/60 px-4 py-2 text-sm text-amber-100">{{ message }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+
+  {% if itens %}
+  <ol class="divide-y divide-slate-800 overflow-hidden rounded-2xl bg-slate-800/50"
+      {% if pode_editar %}data-ordenavel data-url="{% url 'repertorios:reordenar' repertorio.pk %}"{% endif %}>
+    {% for item in itens %}
+    <li class="flex items-center gap-3 px-3 py-3" data-id="{{ item.pk }}">
+      {% if pode_editar %}
+      <span class="alca flex h-10 w-8 shrink-0 cursor-grab touch-none items-center justify-center text-2xl text-slate-500 active:cursor-grabbing"
+            title="Arraste para mudar a ordem" aria-hidden="true">⠿</span>
+      {% endif %}
+      <span class="w-6 shrink-0 text-right font-semibold text-slate-500">{{ forloop.counter }}</span>
+
+      <div class="min-w-0 flex-1">
+        <a href="{% url 'musicas:detalhe' item.musica.pk %}?repertorio={{ repertorio.pk }}{% if item.tom_efetivo %}&tom={{ item.tom_efetivo|urlencode }}{% endif %}"
+           class="block truncate font-medium hover:text-sky-300">{{ item.musica.titulo }}</a>
+        {% if pode_editar %}
+        <form class="mt-1 flex flex-wrap items-center gap-2" hx-post="{% url 'repertorios:atualizar_item' repertorio.pk item.pk %}"
+              hx-trigger="change" hx-swap="none">
+          <label class="sr-only" for="tom-{{ item.pk }}">Tom no show</label>
+          <select name="tom" id="tom-{{ item.pk }}"
+                  class="rounded-md border border-slate-700 bg-slate-900 px-2 py-1 text-sm font-semibold text-sky-300">
+            <option value="" {% if not item.tom %}selected{% endif %}>{{ item.musica.tom|default:"—" }} (original)</option>
+            {% for grupo, opcoes in tons %}
+            <optgroup label="{{ grupo }}">
+              {% for valor, rotulo in opcoes %}<option value="{{ valor }}" {% if item.tom == valor %}selected{% endif %}>{{ rotulo }}</option>{% endfor %}
+            </optgroup>
+            {% endfor %}
+          </select>
+          <label class="sr-only" for="obs-{{ item.pk }}">Observação</label>
+          <input type="text" name="observacoes" id="obs-{{ item.pk }}" value="{{ item.observacoes }}" maxlength="300"
+                 placeholder="observação (ex.: só voz e violão)"
+                 class="min-w-0 flex-1 basis-full rounded-md border border-slate-700 bg-slate-900 px-2 py-1 text-sm sm:basis-auto">
+        </form>
+        {% else %}
+        <p class="truncate text-sm text-slate-400">
+          {% if item.tom_efetivo %}<span class="font-semibold text-sky-300">{{ item.tom_efetivo }}</span>{% endif %}
+          {% if item.tom and item.tom != item.musica.tom %}<span class="text-slate-500">(original {{ item.musica.tom|default:"—" }})</span>{% endif %}
+          {% if item.observacoes %} · {{ item.observacoes }}{% endif %}
+        </p>
+        {% endif %}
+      </div>
+
+      {% if pode_editar %}
+      <button type="button" hx-post="{% url 'repertorios:remover' repertorio.pk item.pk %}"
+              hx-target="#itens" hx-swap="outerHTML" hx-confirm="Tirar “{{ item.musica.titulo }}” do repertório?"
+              class="h-10 w-10 shrink-0 rounded-lg text-xl text-slate-500 hover:bg-slate-700 hover:text-red-300"
+              aria-label="Tirar {{ item.musica.titulo }} do repertório">×</button>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+  <p class="mt-2 text-sm text-slate-500">{{ itens|length }} música{{ itens|length|pluralize }}</p>
+  {% else %}
+  <p class="rounded-2xl bg-slate-800/50 px-4 py-6 text-center text-slate-400">Nenhuma música neste repertório ainda.</p>
+  {% endif %}
+</div>

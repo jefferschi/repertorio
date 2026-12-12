@@ -1,0 +1,22 @@
+{% if musicas %}
+<ul class="divide-y divide-slate-800 overflow-hidden rounded-xl bg-slate-900">
+  {% for musica in musicas %}
+  <li class="flex items-center justify-between gap-3 px-3 py-2" x-data="{ adicionada: false }">
+    <span class="min-w-0">
+      <span class="block truncate">{{ musica.titulo }}</span>
+      <span class="block truncate text-xs text-slate-400">
+        {{ musica.artista }}{% if musica.tom %} · {{ musica.tom }}{% endif %}
+        {% if musica.pk in ja_incluidas %} · <span class="text-amber-300">já está no repertório</span>{% endif %}
+      </span>
+    </span>
+    <button type="button" hx-post="{% url 'repertorios:adicionar' repertorio.pk %}" hx-vals='{"musica": "{{ musica.pk }}"}'
+            hx-target="#itens" hx-swap="outerHTML" @htmx:after-request="adicionada = $event.detail.successful"
+            class="shrink-0 rounded-lg px-3 py-1.5 text-sm font-medium"
+            :class="adicionada ? 'bg-emerald-800 text-emerald-100' : 'bg-sky-700 hover:bg-sky-600'"
+            x-text="adicionada ? '✓ adicionada' : '+ adicionar'">+ adicionar</button>
+  </li>
+  {% endfor %}
+</ul>
+{% elif termo %}
+<p class="px-1 text-sm text-slate-400">Nenhuma música encontrada para “{{ termo }}”.</p>
+{% endif %}

@@ -1,0 +1,11 @@
+<li>
+  <a href="{% url 'repertorios:detalhe' repertorio.pk %}" class="flex items-center justify-between gap-4 px-4 py-3 hover:bg-slate-800">
+    <span class="min-w-0">
+      <span class="block truncate font-medium">{{ repertorio.nome }}</span>
+      <span class="block truncate text-sm text-slate-400">
+        {{ repertorio.data|date:"D, d/m/Y"|default:"sem data" }}{% if repertorio.local %} · {{ repertorio.local }}{% endif %}
+      </span>
+    </span>
+    <span class="shrink-0 text-sm text-slate-400">{{ repertorio.total }} música{{ repertorio.total|pluralize }}</span>
+  </a>
+</li>

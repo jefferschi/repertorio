@@ -4,8 +4,13 @@ from django.db.models import ProtectedError, Q
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
+from repertorios.models import Repertorio
+
 from .forms import MusicaForm
 from .models import Musica, Tag
+from .tons import TONS_MAIORES, TONS_MENORES
+
+TONS_VALIDOS = {valor for valor, _ in TONS_MAIORES + TONS_MENORES}
 
 
 def buscar_musicas(termo: str = "", tag: str = ""):
@@ -42,7 +47,15 @@ def lista(request):
 @login_required
 def detalhe(request, pk):
     musica = get_object_or_404(Musica.objects.prefetch_related("tags"), pk=pk)
-    return render(request, "musicas/detalhe.html", {"musica": musica})
+    # Vindo de um repertório: abre no tom do show e mostra o link de volta.
+    tom_inicial = request.GET.get("tom", "")
+    if tom_inicial not in TONS_VALIDOS:
+        tom_inicial = ""
+    repertorio = None
+    if request.GET.get("repertorio", "").isdigit():
+        repertorio = Repertorio.objects.filter(pk=request.GET["repertorio"]).first()
+    contexto = {"musica": musica, "tom_inicial": tom_inicial, "repertorio": repertorio}
+    return render(request, "musicas/detalhe.html", contexto)
 
 
 @login_required

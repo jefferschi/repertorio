@@ -11,5 +11,6 @@ urlpatterns = [
     path("", views.inicio, name="inicio"),
     path("contas/", include("contas.urls")),
     path("musicas/", include("musicas.urls")),
+    path("repertorios/", include("repertorios.urls")),
     path("admin/", admin.site.urls),
 ]

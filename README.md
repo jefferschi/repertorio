@@ -41,7 +41,7 @@ Os grupos são criados automaticamente no `migrate`. Para recriá-los: `uv run p
 config/        configurações, URLs e página inicial
 contas/        login, logout, grupos e permissões
 musicas/       músicas, tags e tons
-repertorios/   repertórios e a ordem/tom de cada música no show
+repertorios/   repertórios e a ordem/tom de cada música no show (regras em servicos.py)
 templates/     HTML (Django templates + HTMX)
 assets/css/    entrada do Tailwind
 static/        CSS gerado, bibliotecas JS (htmx, Alpine, ChordSheetJS) e js/ do app
@@ -80,6 +80,6 @@ modo palco. A notação dos acordes é mantida como foi escrita (`D4`, `A7M`, `C
 
 - [x] **Fase 1 — Base:** projeto, PostgreSQL, login, modelos, admin, grupos, testes, CI
 - [x] **Fase 2 — Músicas:** lista com busca, edição com importação de cifra, transposição
-- [ ] **Fase 3 — Repertórios:** montar, reordenar, tom do show
+- [x] **Fase 3 — Repertórios:** montar, reordenar, tom do show
 - [ ] **Fase 4 — Modo palco:** tela cheia, rolagem automática, navegação, pedal Bluetooth
 - [ ] **Fase 5 — Offline e deploy:** PWA, "baixar para offline", deploy no Railway

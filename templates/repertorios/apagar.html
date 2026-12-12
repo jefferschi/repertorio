@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block titulo %}Apagar repertório · Repertório{% endblock %}
+
+{% block conteudo %}
+<div class="mx-auto max-w-lg rounded-2xl bg-slate-800 p-6">
+  <h1 class="mb-3 text-xl font-semibold">Apagar “{{ repertorio.nome }}”?</h1>
+  <p class="mb-5 text-slate-300">As músicas continuam cadastradas; só o repertório é apagado. Essa ação não pode ser desfeita.</p>
+  <form method="post" class="flex gap-3">
+    {% csrf_token %}
+    <button type="submit" class="rounded-lg bg-red-700 px-4 py-2 font-medium hover:bg-red-600">Apagar</button>
+    <a href="{% url 'repertorios:detalhe' repertorio.pk %}" class="rounded-lg bg-slate-700 px-4 py-2 hover:bg-slate-600">Cancelar</a>
+  </form>
+</div>
+{% endblock %}

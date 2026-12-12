@@ -28,10 +28,11 @@ document.addEventListener("alpine:init", () => {
   });
 
   // Visualização com transposição.
-  Alpine.data("visualizadorCifra", (idConteudo, tom) => ({
+  // tomInicial: abre já transposto (ex.: no tom do show, vindo de um repertório).
+  Alpine.data("visualizadorCifra", (idConteudo, tom, tomInicial) => ({
     conteudo: lerJson(idConteudo),
     tom: tom || "",
-    semitons: 0,
+    semitons: tom && tomInicial ? Cifra.distancia(tom, tomInicial) : 0,
 
     get tomAtual() {
       return this.tom ? Cifra.transporTom(this.tom, this.semitons) : "";
