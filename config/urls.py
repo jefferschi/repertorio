@@ -10,5 +10,6 @@ admin.site.index_title = "Administração"
 urlpatterns = [
     path("", views.inicio, name="inicio"),
     path("contas/", include("contas.urls")),
+    path("musicas/", include("musicas.urls")),
     path("admin/", admin.site.urls),
 ]

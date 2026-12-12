@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block titulo %}{% if musica %}Editar {{ musica.titulo }}{% else %}Nova música{% endif %} · Repertório{% endblock %}
+
+{% block largura %}max-w-7xl{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'vendor/chordsheetjs-18.0.0.min.js' %}" defer></script>
+<script src="{% static 'js/cifra.js' %}" defer></script>
+<script src="{% static 'js/musicas.js' %}" defer></script>
+{% endblock %}
+
+{% block conteudo %}
+{{ form.conteudo.value|default_if_none:""|json_script:"cifra-inicial" }}
+
+<div class="mb-4">
+  <a href="{% if musica %}{% url 'musicas:detalhe' musica.pk %}{% else %}{% url 'musicas:lista' %}{% endif %}"
+     class="text-sm text-slate-400 hover:text-white">← Voltar</a>
+  <h1 class="text-2xl font-semibold">{% if musica %}Editar música{% else %}Nova música{% endif %}</h1>
+</div>
+
+<form method="post" x-data="editorCifra('cifra-inicial')" class="space-y-6">
+  {% csrf_token %}
+  {% if form.non_field_errors %}
+  <div class="rounded-lg bg-red-900/60 px-4 py-2 text-sm">{{ form.non_field_errors }}</div>
+  {% endif %}
+
+  <div class="grid gap-4 sm:grid-cols-2">
+    {% include "musicas/_campo.html" with campo=form.titulo %}
+    {% include "musicas/_campo.html" with campo=form.artista %}
+  </div>
+  <div class="grid grid-cols-3 gap-4">
+    {% include "musicas/_campo.html" with campo=form.tom %}
+    {% include "musicas/_campo.html" with campo=form.bpm %}
+    {% include "musicas/_campo.html" with campo=form.capotraste %}
+  </div>
+  {% include "musicas/_campo.html" with campo=form.tags_texto %}
+
+  <section>
+    <div class="mb-2 flex flex-wrap items-center justify-between gap-3">
+      <h2 class="text-lg font-semibold">Cifra</h2>
+      <div class="flex gap-2 lg:hidden" role="tablist">
+        <button type="button" @click="aba = 'editar'" :class="aba === 'editar' ? 'bg-sky-700' : 'bg-slate-800'"
+                class="rounded-lg px-3 py-1 text-sm">Editar</button>
+        <button type="button" @click="aba = 'previa'" :class="aba === 'previa' ? 'bg-sky-700' : 'bg-slate-800'"
+                class="rounded-lg px-3 py-1 text-sm">Pré-visualizar</button>
+      </div>
+    </div>
+    <p class="mb-3 text-sm text-slate-400">
+      Cole a cifra como está no site ou no caderno (acordes em cima da letra): ela é convertida
+      automaticamente para ChordPro, o formato em que o app guarda as músicas.
+    </p>
+
+    <div class="grid gap-4 lg:grid-cols-2">
+      <div :class="aba === 'editar' ? '' : 'hidden lg:block'">
+        <textarea name="{{ form.conteudo.html_name }}" id="{{ form.conteudo.id_for_label }}" rows="24"
+                  spellcheck="false" autocapitalize="off" x-model="conteudo" @paste="aoColar($event)"
+                  class="w-full rounded-lg border border-slate-600 bg-slate-900 px-3 py-2 font-mono text-sm focus:border-sky-500 focus:outline-none"></textarea>
+        {% for erro in form.conteudo.errors %}<p class="text-sm text-red-300">{{ erro }}</p>{% endfor %}
+        <div class="mt-2 flex flex-wrap items-center gap-3">
+          <button type="button" @click="converter()" class="rounded-lg bg-slate-700 px-3 py-1.5 text-sm hover:bg-slate-600">
+            Converter para ChordPro
+          </button>
+          <p x-show="aviso" x-text="aviso" class="text-sm text-amber-300"></p>
+        </div>
+      </div>
+      <div :class="aba === 'previa' ? '' : 'hidden lg:block'"
+           class="min-h-40 rounded-lg border border-slate-800 bg-slate-950/50 p-4">
+        <div class="cifra" style="--tamanho-fonte: 16px" x-html="html"></div>
+      </div>
+    </div>
+  </section>
+
+  {% include "musicas/_campo.html" with campo=form.observacoes %}
+
+  <div class="flex flex-wrap items-center justify-between gap-4 border-t border-slate-800 pt-4">
+    <button type="submit" class="rounded-lg bg-sky-600 px-6 py-2 text-lg font-medium hover:bg-sky-500">Salvar</button>
+    {% if musica and perms.musicas.delete_musica %}
+    <a href="{% url 'musicas:confirmar_apagar' musica.pk %}" class="text-sm text-red-300 hover:text-red-200">Apagar música</a>
+    {% endif %}
+  </div>
+</form>
+{% endblock %}

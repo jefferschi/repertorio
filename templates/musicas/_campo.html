@@ -1,0 +1,6 @@
+<label class="block">
+  <span class="mb-1 block text-sm text-slate-300">{{ campo.label }}{% if campo.field.required %} *{% endif %}</span>
+  {{ campo }}
+  {% if campo.help_text %}<span class="mt-1 block text-xs text-slate-500">{{ campo.help_text }}</span>{% endif %}
+  {% for erro in campo.errors %}<span class="mt-1 block text-sm text-red-300">{{ erro }}</span>{% endfor %}
+</label>

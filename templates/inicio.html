@@ -4,10 +4,10 @@
 <h1 class="mb-6 text-2xl font-semibold">Olá, {{ user.get_short_name|default:user.username }}!</h1>
 
 <div class="mb-8 grid grid-cols-2 gap-4">
-  <div class="rounded-2xl bg-slate-800 p-5">
+  <a href="{% url 'musicas:lista' %}" class="rounded-2xl bg-slate-800 p-5 hover:bg-slate-700">
     <p class="text-sm text-slate-400">Músicas</p>
     <p class="text-3xl font-semibold">{{ total_musicas }}</p>
-  </div>
+  </a>
   <div class="rounded-2xl bg-slate-800 p-5">
     <p class="text-sm text-slate-400">Repertórios</p>
     <p class="text-3xl font-semibold">{{ total_repertorios }}</p>
@@ -28,11 +28,11 @@
 <p class="text-slate-400">Nenhum repertório cadastrado ainda.</p>
 {% endif %}
 
-{% if pode_editar and user.is_staff %}
+{% if perms.musicas.add_musica %}
 <p class="mt-8 text-sm text-slate-400">
-  Por enquanto, músicas e repertórios são cadastrados pelo
-  <a href="{% url 'admin:index' %}" class="text-sky-400 underline">painel admin</a>.
-  As telas próprias chegam nas fases 2 e 3.
+  Por enquanto, os repertórios são montados pelo
+  <a href="{% url 'admin:repertorios_repertorio_changelist' %}" class="text-sky-400 underline">painel admin</a>.
+  A tela própria chega na fase 3.
 </p>
 {% endif %}
 {% endblock %}

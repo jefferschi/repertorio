@@ -44,14 +44,15 @@ musicas/       músicas, tags e tons
 repertorios/   repertórios e a ordem/tom de cada música no show
 templates/     HTML (Django templates + HTMX)
 assets/css/    entrada do Tailwind
-static/        CSS gerado e bibliotecas JS (htmx, Alpine)
+static/        CSS gerado, bibliotecas JS (htmx, Alpine, ChordSheetJS) e js/ do app
 tests/         testes (pytest)
 ```
 
 ## Comandos úteis
 
 ```bash
-uv run pytest              # testes
+uv run pytest              # testes Python
+node --test "tests/js/*.test.js"   # testes do módulo de cifras (JavaScript)
 uv run ruff check .        # lint
 uv run ruff format .       # formatação
 scripts/css.sh             # gera o CSS do Tailwind (baixa o binário na 1ª vez)
@@ -60,10 +61,25 @@ scripts/css.sh --watch     # regera o CSS enquanto você edita templates
 
 O CSS gerado (`static/css/app.css`) fica no Git, então o deploy não precisa de Node nem do Tailwind.
 
+## Cifras
+
+As músicas são guardadas em [ChordPro](https://www.chordpro.org/), com os acordes entre colchetes
+no meio da letra: `[G]Quando a manhã [D]chega devagar`. Na tela de edição, basta colar a cifra no
+formato "acorde em cima da letra" (como nos sites de cifra): ela é convertida automaticamente.
+Na conversão:
+
+- `[Intro]`, `[Refrão]` etc. viram títulos de seção (`{comment: Refrão}`);
+- uma linha `Tom: G` preenche o campo de tom;
+- linhas de tablatura (`e|---3---|`) viram blocos de tab.
+
+A exibição e a transposição são feitas no navegador (`static/js/cifra.js`, usando a
+[ChordSheetJS](https://github.com/martijnversluis/ChordSheetJS)), para funcionarem offline no futuro
+modo palco. A notação dos acordes é mantida como foi escrita (`D4`, `A7M`, `C7+`).
+
 ## Plano
 
 - [x] **Fase 1 — Base:** projeto, PostgreSQL, login, modelos, admin, grupos, testes, CI
-- [ ] **Fase 2 — Músicas:** lista com busca, edição com importação de cifra, transposição
+- [x] **Fase 2 — Músicas:** lista com busca, edição com importação de cifra, transposição
 - [ ] **Fase 3 — Repertórios:** montar, reordenar, tom do show
 - [ ] **Fase 4 — Modo palco:** tela cheia, rolagem automática, navegação, pedal Bluetooth
 - [ ] **Fase 5 — Offline e deploy:** PWA, "baixar para offline", deploy no Railway

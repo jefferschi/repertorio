@@ -5,3 +5,61 @@
 @source "../../contas";
 @source "../../musicas";
 @source "../../repertorios";
+
+/* ------------------------------------------------------------------ cifra
+ * HTML gerado pela ChordSheetJS (HtmlDivFormatter) dentro de .cifra
+ */
+@layer components {
+  .cifra {
+    font-size: var(--tamanho-fonte, 18px);
+    line-height: 1.35;
+  }
+  .cifra .paragraph {
+    margin-bottom: 1.25em;
+  }
+  .cifra .paragraph.chorus {
+    border-left: 3px solid var(--color-sky-700);
+    padding-left: 0.75em;
+  }
+  .cifra .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+  }
+  .cifra .column {
+    display: flex;
+    flex-direction: column;
+  }
+  .cifra .chord {
+    min-height: 1.35em;
+    padding-right: 0.35em;
+    font-weight: 700;
+    color: var(--color-sky-400);
+    white-space: pre;
+  }
+  /* Linha só de letra: não reserva espaço para acordes. */
+  .cifra .row:not(:has(.chord:not(:empty))) .chord {
+    display: none;
+  }
+  .cifra .lyrics {
+    white-space: pre-wrap;
+  }
+  .cifra .comment {
+    margin: 0.4em 0 0.2em;
+    font-weight: 600;
+    color: var(--color-amber-300);
+  }
+  .cifra .tab .literal {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    white-space: pre;
+  }
+  .cifra .rhythm-symbol,
+  .cifra .barline,
+  .cifra .instruction,
+  .cifra .no-chord {
+    color: var(--color-slate-400);
+    padding-right: 0.35em;
+    white-space: pre;
+  }
+}
